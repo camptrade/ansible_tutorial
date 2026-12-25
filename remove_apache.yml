@@ -1,0 +1,29 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+
+  - name: update repository index
+    dnf:
+      update_cache: yes
+      state: absent
+
+  - name: install apache package
+    dnf:
+      name: httpd
+      state: absent
+
+  - name: add php support for apache
+    dnf:
+      name: php
+      state: absent
+
+
+
+
+
+
+
+
+
